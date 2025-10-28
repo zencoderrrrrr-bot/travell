@@ -1,0 +1,138 @@
+Software Requirements Specification (SRS)
+AI-Powered Tourist Management Web Application
+1. Introduction
+1.1 Purpose
+This application enables tourists to collaboratively plan trips, manage budgets, and track expenses with AI-powered itinerary and location recommendations. It provides a seamless experience from user registration to trip completion, focusing on real-time budget splitting and itinerary optimization.
+
+1.2 Scope
+The system supports user registration, trip creation, expense sharing, AI-based suggestions, interactive maps for location selection, and downloadable PDF reports summarizing spending splits. Designed for web and mobile browsers with MongoDB backend and efficient AI integration.
+
+1.3 Definitions and Abbreviations
+User: Registered tourist trip participant
+
+Trip: A travel event with members, itinerary, and expenses
+
+Expense Split: Calculations for sharing the total expenses among trip members
+
+AI Module: Recommender engine for itinerary and budget optimization
+
+2. Overall Description
+2.1 Product Perspective
+A web platform integrating user authentication, trip planning, expense management, interactive mapping, AI recommendation, and reporting modules.
+
+2.2 User Classes and Characteristics
+Individual Travelers: Use the app for solo trips or group plans.
+
+Group Leaders: Create and manage shared trips and budgets.
+
+Admin (optional): Manages overall platform and user-related concerns.
+
+2.3 Operating Environment
+Frontend: Responsive web application compatible with all modern browsers and mobile devices.
+
+Backend: Node.js server connected to MongoDB database, environment-configured .env files for credentials.
+
+External APIs: Google Maps or OpenStreetMap, AI recommendation APIs.
+
+3. Functional Requirements
+3.1 User Management
+Register with email, password, name, and optional phone number.
+
+Secure login/logout using JWT tokens.
+
+Profile update and travel preferences management.
+
+3.2 Trip Management
+Create and configure trip with name, dates, destinations, and budget.
+
+Invite and add members by email or shared link.
+
+Manage agendas and daily schedules tied to locations.
+
+3.3 Expense Tracking & Splitting
+Add expenses under categories: food, transport, accommodation, etc.
+
+Indicate payment mode: cash or online payment.
+
+Automatically split expenses among participants proportionally or equally.
+
+Show real-time summary of spending breakdown per member.
+
+3.4 AI Recommendations
+Suggest places to visit, eat, and activities based on preferences, budget, and trip timing.
+
+Generate optimized daily itineraries considering travel time and local conditions.
+
+Provide budget management insights and savings tips.
+
+3.5 Location & Schedule Management
+Interactive map with selectable sites for adding to trip itinerary.
+
+Scheduled times for activities and travel distance/time calculations.
+
+Restaurant and event suggestions linked with map points.
+
+3.6 Reports and Export
+Generate downloadable PDFs with complete trip financial summaries and splits.
+
+Include detailed spending by category and payment mode.
+
+Mobile-optimized report designs.
+
+3.7 Mobile Optimization
+Responsive UI and fast load performance on mobile networks.
+
+Offline caching for itinerary access without internet.
+
+4. Non-functional Requirements
+4.1 Performance
+Fast-response UI with minimal load times, optimized queries for MongoDB.
+
+AI module calls optimized to avoid excessive latency.
+
+4.2 Security
+Secure password storage via encryption, JWT token authentication, and HTTPS connections.
+
+Data privacy ensured for user and trip data.
+
+4.3 Scalability
+Backend and database designed for horizontal scaling handling many concurrent users and trips.
+
+4.4 Usability
+Intuitive mobile-first design with dark/light modes.
+
+Accessible interactive maps and schedules.
+
+5. System Architecture Overview
+Frontend SPA (React.js/Next.js) communicating via REST APIs to Node.js backend.
+
+Backend handles user authentication, trip CRUD, expense management, AI recommendation API calls, and PDF report generation.
+
+MongoDB stores Users, Trips, Members, Expenses, Locations, and AI Recommendations data.
+
+Maps and AI external integrations for location and itinerary management.
+
+6. Data Flow Diagram
+User input flows: Registration → Login → Create/Join Trip → Add Expenses → View Reports.
+
+Trip data stored in MongoDB, accessed by backend.
+
+AI module receives trip preferences and sends back recommendations.
+
+PDF service generates downloadable trip financial reports.
+
+7. Database Schema Outline (MongoDB Collections)
+Collection Name	Key Fields	Description
+Users	_id, name, email, passwordHash, phone, preferences	Stores user credentials and profiles
+Trips	_id, name, creatorId, startDate, endDate, budget, memberIds, itinerary	Stores trip metadata and itinerary
+Members	_id, userId, tripId, role	Links users to trips with roles
+Expenses	_id, tripId, paidByUserId, amount, category, paymentMode, description, date	Tracks each expense entry with split info
+Locations	_id, tripId, name, type, latitude, longitude, scheduledTime	Stores trip locations and timings
+AIRecommendations	_id, tripId, recommendations, timestamp	Stores AI-generated suggestions
+8. Additional Features
+Real-time chat/comments for trip members.
+
+Notifications for payment reminders and schedule updates.
+
+Shareable trip summary links with view-only access.
+
